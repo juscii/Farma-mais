@@ -1,0 +1,40 @@
+FARMA+ — PACOTE PARA CLOUDFLARE PAGES
+=====================================
+
+Este pacote contém o site em public/, as funções de servidor em functions/ e o esquema do banco D1 em schema.sql.
+O HTML e o visual do site foram mantidos; este pacote organiza a publicação na Cloudflare Pages.
+
+RECOMENDADO: PUBLICAR PELO GITHUB (mantém as Pages Functions)
+
+1. Extraia este ZIP no computador ou celular.
+2. Envie a pasta FARMA-cloudflare para um repositório no GitHub. Os arquivos public/, functions/, schema.sql e wrangler.toml devem ficar dentro dessa pasta.
+3. Na Cloudflare, abra Workers & Pages > Create application > Pages > Connect to Git.
+4. Escolha o repositório e configure:
+   - Root directory: FARMA-cloudflare (se a pasta estiver dentro do repositório; se os arquivos estiverem na raiz do repositório, deixe /).
+   - Framework preset: None
+   - Build command: deixe vazio
+   - Build output directory: public
+5. Crie o banco: Storage & Databases > D1 SQL Database > Create database. Nome sugerido: farma-db.
+6. Abra o D1, entre em Console e execute todo o conteúdo de schema.sql.
+7. No projeto Pages: Settings > Bindings > Add > D1 database.
+   - Variable name: DB
+   - Database: farma-db
+   Faça a associação em Production e Preview, se ambos forem usados.
+8. Em Settings > Variables and Secrets, crie o Secret ANTHROPIC_API_KEY com sua chave da Anthropic para ativar a IA.
+   ANTHROPIC_MODEL é opcional.
+9. Faça um novo deploy.
+
+IMPORTANTE
+- Não use apenas o botão de arrastar arquivos (Direct Upload) do painel para este pacote: o site usa Pages Functions em functions/ para /api/auth e /api/chat. Publique conectado ao Git ou use Wrangler CLI para que as funções sejam implantadas.
+- O arquivo wrangler.toml não contém um ID D1 fictício. A associação do banco é feita pelo painel em Settings > Bindings.
+- O cabeçalho X-Robots-Tag: noindex, nofollow está em public/_headers para evitar indexação durante testes. Quando o site estiver pronto para aparecer no Google, remova essa linha e publique novamente.
+- A IA só funciona depois de configurar ANTHROPIC_API_KEY.
+- O cadastro/login só funciona depois de criar o D1 e configurar a variável DB.
+- Confira e atualize o WhatsApp da loja no site antes de divulgar, se necessário.
+- Este pacote não configura domínio próprio: depois do deploy, você pode usar o endereço *.pages.dev ou adicionar seu domínio em Custom domains.
+
+SEGURANÇA E LIMITAÇÕES
+- Senhas são armazenadas como hash com salt; a sessão usa cookie HttpOnly/Secure/SameSite.
+- Ainda não há confirmação de e-mail nem recuperação de senha.
+- Pedidos são encaminhados pelo WhatsApp; não há gateway de pagamento integrado neste pacote.
+- Antes de operar com clientes reais, revise textos, preços, disponibilidade, políticas de privacidade e requisitos legais/LGPD com responsáveis.
